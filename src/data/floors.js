@@ -84,9 +84,6 @@ const SUPPORT_INTELLIGENCE = {
 
 const READICULOUS = {
   clip: "readiculous",
-  // The card leaves early, so the fainting books are visible.
-  hallFrames: [40, 58],
-  doorsClose: 1.4,
   floor: "Floor 1",
   button: "1",
   title: "Readiculous",
