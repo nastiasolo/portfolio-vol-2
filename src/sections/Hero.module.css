@@ -144,6 +144,25 @@
   line-height: 1.2;
 }
 
+.welcomeHint {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  margin-top: 1.75rem;
+  font-size: 0.85em;
+  letter-spacing: 0.14em;
+}
+
+.welcomeHint svg {
+  animation: nudge 1.6s ease-in-out infinite;
+}
+
+@keyframes nudge {
+  50% {
+    transform: translateY(0.4rem);
+  }
+}
+
 .srOnly {
   position: absolute;
   width: 1px;

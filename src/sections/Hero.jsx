@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import "@fontsource/josefin-sans/300.css";
 import "@fontsource/josefin-sans/400.css";
 import styles from "./Hero.module.css";
+import { FaChevronDown } from "react-icons/fa";
 import backgroundVideo from "../assets/images/background.mp4";
 import heroFrame from "../assets/images/hero-frame.jpg";
 import ElevatorPanel from "../components/ElevatorPanel";
@@ -36,11 +37,11 @@ const OVERLAY_OUT = [2.2, 2.9];
 const SKIP_IN = [0.3, 0.5];
 const PANEL_IN = [4.6, 4.9];
 const WELCOME_IN = [4.8, 5];
-const WELCOME_OUT = [5.5, 5.7];
+const WELCOME_OUT = [5.9, 6.1];
 
 // Every floor has the same rhythm, counted from the moment it starts: the doors
 // open, the slides change while the film runs slowly, and the doors close.
-const FIRST_FLOOR = 5.6;
+const FIRST_FLOOR = 6;
 const DOORS_OPEN = 1.2;
 const SLIDE_SCREENS = 1.05;
 const SLIDE_FADE = 0.14;
@@ -359,6 +360,10 @@ export default function Hero() {
         <p ref={welcomeRef} className={`${styles.message} ${styles.welcome}`}>
           <span>
             Welcome to the <strong>real portfolio</strong>
+            <span className={styles.welcomeHint}>
+              Scroll to see the projects
+              <FaChevronDown aria-hidden="true" />
+            </span>
           </span>
         </p>
 

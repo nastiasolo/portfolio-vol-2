@@ -128,8 +128,9 @@
 @media (max-width: 700px) {
   .floor,
   .wide {
-    /* Centered between the navbar (60px) and the elevator buttons. */
-    top: calc(50% - 4px);
+    /* Right below the 60px navbar. */
+    top: 72px;
+    transform: translateX(-50%);
     width: calc(100% - 2rem);
     flex-direction: column;
     align-items: stretch;
