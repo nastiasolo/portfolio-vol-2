@@ -44,7 +44,7 @@ FLOORS.forEach((floor, index) => {
   const open = nextStart + DOORS_OPEN;
   const slidesStart = open + 0.3;
   const close = slidesStart + floor.slides.length * SLIDE_SCREENS + 0.1;
-  const end = close + DOORS_CLOSE;
+  const end = close + (floor.doorsClose ?? DOORS_CLOSE);
   TIMELINE.push({
     start: nextStart,
     open,
@@ -52,6 +52,7 @@ FLOORS.forEach((floor, index) => {
     close,
     end,
     firstFrame: (index + 1) * FRAMES_PER_CLIP,
+    hallFrames: floor.hallFrames ?? HALL_FRAMES,
   });
   nextStart = end + PAUSE;
 });
@@ -61,10 +62,10 @@ const TOTAL_SCREENS = nextStart;
 const FILM = [
   [2.2, 0],
   [5.1, FRAMES_PER_CLIP - 1],
-  ...TIMELINE.flatMap(({ start, open, close, end, firstFrame }) => [
+  ...TIMELINE.flatMap(({ start, open, close, end, firstFrame, hallFrames }) => [
     [start, firstFrame],
-    [open, firstFrame + HALL_FRAMES[0]],
-    [close, firstFrame + HALL_FRAMES[1]],
+    [open, firstFrame + hallFrames[0]],
+    [close, firstFrame + hallFrames[1]],
     [end, firstFrame + FRAMES_PER_CLIP - 1],
   ]),
 ];

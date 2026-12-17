@@ -5,6 +5,9 @@ import history from "../assets/images/split-it/history.webp";
 import dashboard from "../assets/images/support/dashboard.webp";
 import anonymized from "../assets/images/support/anonymized.webp";
 import review from "../assets/images/support/review.webp";
+import library from "../assets/images/readiculous/library.webp";
+import progress from "../assets/images/readiculous/progress.webp";
+import challenges from "../assets/images/readiculous/challenges.webp";
 
 // To add a floor: put its 121 frames in public/frames/<clip> and add it here.
 const SPLIT_IT = {
@@ -69,4 +72,38 @@ const SUPPORT_INTELLIGENCE = {
   ],
 };
 
-export const FLOORS = [SPLIT_IT, SUPPORT_INTELLIGENCE];
+const READICULOUS = {
+  clip: "readiculous",
+  // The card leaves early, so the fainting books are visible.
+  hallFrames: [40, 58],
+  doorsClose: 1.4,
+  floor: "Floor 1",
+  title: "Readiculous",
+  liveLink: "https://readiculous-app.vercel.app/",
+  githubLink: "https://github.com/nastiasolo/readiculous",
+  slides: [
+    {
+      image: library,
+      alt: "Book catalog with search and book cards",
+      heading: "Your unread books are judging you.",
+      text: "A reading tracker that guilt-trips you into finishing your list. Search real books through the Open Library API and add them in one tap.",
+      note: "React · Context API · React Router · Pure CSS",
+    },
+    {
+      image: progress,
+      alt: "Reading progress with statistics and books in progress",
+      heading: "Three developers, one library.",
+      text: "Our final HackYourFuture project. I built the book catalog, the progress page, the mobile navigation and the shared state that connects them.",
+      note: "Built in a team of three",
+    },
+    {
+      image: challenges,
+      alt: "Challenges page with earned and locked badges",
+      heading: "Guilt works better with badges.",
+      text: "Daily streaks, yearly goals and a trophy cabinet that turns from gray to color as you read. On a phone it feels like an app.",
+      note: "Fully responsive",
+    },
+  ],
+};
+
+export const FLOORS = [SPLIT_IT, SUPPORT_INTELLIGENCE, READICULOUS];
