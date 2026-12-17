@@ -1,0 +1,18 @@
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  color: var(--accent-text);
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    transform 0.2s;
+}
+
+.toggle:hover {
+  background-color: var(--bg-tag);
+  transform: scale(1.1);
+}

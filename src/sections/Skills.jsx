@@ -1,6 +1,7 @@
 import styles from "./Skills.module.css";
 import useSound from "use-sound";
 import hoverSoundFile from "../assets/sounds/hover.wav";
+import { useSiteSound } from "../hooks/useSiteSound";
 
 import {
   FaReact,
@@ -72,9 +73,11 @@ const HOBBIES = [
 ];
 
 export default function Skills() {
+  const { isSoundOn } = useSiteSound();
   const [playHover] = useSound(hoverSoundFile, {
     volume: 0.1,
     interrupt: true,
+    soundEnabled: isSoundOn,
   });
 
   return (

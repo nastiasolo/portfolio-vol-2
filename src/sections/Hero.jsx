@@ -9,6 +9,7 @@ import ElevatorPanel from "../components/ElevatorPanel";
 import ProjectFloor from "../components/ProjectFloor";
 import { FLOORS } from "../data/floors";
 import { createFrameSequence } from "../utils/frameSequence";
+import { useSiteSound } from "../hooks/useSiteSound";
 
 const TITLE = "Hello, World. I'm Anastasia.";
 const SUBTITLE = "Full-stack developer.";
@@ -34,6 +35,8 @@ const BREAK_SCREENS = 2;
 const MESSAGE_OUT = [2.1, 2.4];
 const CANVAS_IN = [2, 2.15];
 const OVERLAY_OUT = [2.2, 2.9];
+// How much of the dark overlay stays over the film (0–1).
+const FILM_SHADE = 0.6;
 const SKIP_IN = [0.3, 0.5];
 const PANEL_IN = [4.6, 4.9];
 const WELCOME_IN = [4.8, 5];
@@ -84,6 +87,21 @@ const FILM = [
     [end, lastFrame],
   ]),
 ];
+
+// Sounds that play when the scroll passes a point: `down` towards the projects,
+// `up` on the way back. The doors stay open on the last floor.
+const SOUND_CUES = [
+  { at: 2.45, down: ["crack"], up: [] },
+  ...TIMELINE.flatMap(({ start, close }, index) => [
+    { at: start, down: ["ding", "doors"], up: ["doors"] },
+    ...(index < TIMELINE.length - 1
+      ? [{ at: close, down: ["doors"], up: ["ding", "doors"] }]
+      : []),
+  ]),
+];
+const HUM_IN = [4.4, 5.2];
+const HUM_OUT = [TOTAL_SCREENS - 0.8, TOTAL_SCREENS - 0.1];
+const HUM_IDLE = 0.3;
 
 // Progress of the break itself (0–1) at which each part happens.
 const BUTTON_SLIP = [0.04, 0.2];
@@ -144,6 +162,7 @@ function FallingText({ text }) {
 }
 
 export default function Hero() {
+  const { soundRef } = useSiteSound();
   const stageRef = useRef(null);
   const videoRef = useRef(null);
   const frameRef = useRef(null);
@@ -235,7 +254,8 @@ export default function Hero() {
       if (screen > 0) film.preloadKeyframes();
       if (screen > 1) film.draw(frameAt(screen), !isJumping);
       fade(canvasRef.current, phase(screen, CANVAS_IN));
-      overlayRef.current.style.opacity = 1 - phase(screen, OVERLAY_OUT);
+      overlayRef.current.style.opacity =
+        1 - (1 - FILM_SHADE) * phase(screen, OVERLAY_OUT);
       fade(
         welcomeRef.current,
         phase(screen, WELCOME_IN) * (1 - phase(screen, WELCOME_OUT)),
@@ -280,11 +300,34 @@ export default function Hero() {
       else if (video.paused && !reducedMotion.matches) video.play().catch(() => {});
     };
 
+    const playSounds = (previous, screen, isJumping) => {
+      const sound = soundRef.current;
+      if (!sound) return;
+
+      const speed = clamp(Math.abs(screen - previous) * 25);
+      const inElevator = phase(screen, HUM_IN) * (1 - phase(screen, HUM_OUT));
+      sound.setHum(inElevator * (HUM_IDLE + (1 - HUM_IDLE) * speed));
+
+      if (isJumping) return;
+      SOUND_CUES.forEach(({ at, down, up }) => {
+        const names =
+          previous < at && screen >= at
+            ? down
+            : previous >= at && screen < at
+              ? up
+              : [];
+        names.forEach((name, index) => sound.play(name, index * 0.5));
+      });
+    };
+
     const tick = () => {
       const target = getTarget();
+      const previous = current;
       current += (target - current) * 0.14;
       if (Math.abs(target - current) < 0.0005) current = target;
-      render(current, Math.abs(target - current) > 1);
+      const isJumping = Math.abs(target - current) > 1;
+      render(current, isJumping);
+      playSounds(previous, current, isJumping);
       frameId = current === target ? null : requestAnimationFrame(tick);
     };
 
@@ -306,7 +349,7 @@ export default function Hero() {
       reducedMotion.removeEventListener("change", requestTick);
       portrait.removeEventListener("change", switchFilm);
     };
-  }, []);
+  }, [soundRef]);
 
   return (
     <section

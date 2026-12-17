@@ -3,6 +3,7 @@ import styles from "./Navbar.module.css";
 import { BiTerminal } from "react-icons/bi";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
 import ThemeToggle from "./ThemeToggle";
+import SoundToggle from "./SoundToggle";
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -55,6 +56,8 @@ export default function Navbar() {
 
           <ThemeToggle />
         </div>
+
+        <SoundToggle />
       </div>
     </nav>
   );
