@@ -1,6 +1,7 @@
 import styles from "./Projects.module.css";
 import ProjectCard from "../components/ProjectCard";
 
+import splitItImg from "../assets/images/split-it.webp";
 import eventAppImg from "../assets/images/event-app.png";
 import spaceGalacticaImg from "../assets/images/space-galactica.png";
 import expenseTrackerImg from "../assets/images/expense-tracker.png";
@@ -36,6 +37,22 @@ const FEATURED_PROJECT = {
 };
 
 const PROJECTS = [
+  {
+    id: 6,
+    title: "Split It",
+    description:
+      "An installable web app for sharing travel costs with friends. Add expenses in any currency, see who owes whom, and settle up in just a few payments.",
+    features: [
+      "Exact money: amounts are stored as integers, so splits always add up.",
+      "155 currencies with automatic exchange rates for the expense's date.",
+      "Live updates when a friend adds an expense.",
+      "Row Level Security on every table and a full change history.",
+    ],
+    stack: ["React", "TypeScript", "Supabase", "Tailwind CSS", "PWA"],
+    image: splitItImg,
+    liveLink: "https://split-it-trip.vercel.app",
+    githubLink: "https://github.com/nastiasolo/split-it",
+  },
   {
     id: 1,
     title: "Event App",

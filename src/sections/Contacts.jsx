@@ -60,6 +60,7 @@ export default function Contact() {
             <FaReact className={styles.reactIcon} />
             React
           </p>
+          <p>Scenes made with Kling AI</p>
         </div>
       </div>
     </footer>

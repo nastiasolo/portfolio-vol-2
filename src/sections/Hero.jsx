@@ -1,12 +1,50 @@
 import { useEffect, useRef } from "react";
+import "@fontsource/josefin-sans/300.css";
+import "@fontsource/josefin-sans/400.css";
 import styles from "./Hero.module.css";
 import backgroundVideo from "../assets/images/background.mp4";
 import heroFrame from "../assets/images/hero-frame.jpg";
+import ProjectFloor from "../components/ProjectFloor";
+import { SPLIT_IT } from "../data/floors";
+import { createFrameSequence } from "../utils/frameSequence";
 
 const TITLE = "Hello, World. I'm Anastasia.";
 const SUBTITLE = "Frontend-developer.";
 
-// Scroll progress (0–1) at which each part of the break happens.
+const FRAMES_PER_CLIP = 121;
+const FRAME_URLS = ["crack", "split-it"].flatMap((clip) =>
+  Array.from(
+    { length: FRAMES_PER_CLIP },
+    (_, i) => `/frames/${clip}/${String(i + 1).padStart(3, "0")}.webp`,
+  ),
+);
+
+// The whole scene is timed in "screens": 1 = one viewport height of scrolling.
+const TOTAL_SCREENS = 12.8;
+const BREAK_SCREENS = 2;
+const MESSAGE_OUT = [2.1, 2.4];
+const CANVAS_IN = [2, 2.15];
+const OVERLAY_OUT = [2.2, 2.9];
+const WELCOME_IN = [4.8, 5];
+const WELCOME_OUT = [5.5, 5.7];
+const FLOOR_IN = [7.1, 7.4];
+const FLOOR_OUT = [11.6, 11.8];
+const SLIDES_START = 7.4;
+const SLIDE_SCREENS = 1.05;
+const SLIDE_FADE = 0.14;
+
+// [screen, frame] pairs; frames are interpolated in between. The second clip
+// slows down while the Split It slides are on screen.
+const FILM = [
+  [2.2, 0],
+  [5.1, 120],
+  [5.6, 121],
+  [7.1, 167],
+  [11.7, 200],
+  [12.6, 241],
+];
+
+// Progress of the break itself (0–1) at which each part happens.
 const BUTTON_SLIP = [0.04, 0.2];
 const BUTTON_FALL = [0.28, 0.5];
 const LETTERS_START = 0.22;
@@ -17,6 +55,23 @@ const MESSAGE_IN = [0.8, 0.9];
 const clamp = (value) => Math.min(1, Math.max(0, value));
 const phase = (progress, [start, end]) =>
   clamp((progress - start) / (end - start));
+
+const frameAt = (screen) => {
+  if (screen <= FILM[0][0]) return FILM[0][1];
+  for (let i = 1; i < FILM.length; i++) {
+    const [start, from] = FILM[i - 1];
+    const [end, to] = FILM[i];
+    if (screen <= end) {
+      return from + (to - from) * phase(screen, [start, end]);
+    }
+  }
+  return FILM.at(-1)[1];
+};
+
+const fade = (element, opacity) => {
+  element.style.opacity = opacity;
+  element.style.visibility = opacity ? "visible" : "hidden";
+};
 
 // Same "random" number for the same letter, so scrolling back repairs the page.
 const random = (seed) => {
@@ -53,22 +108,33 @@ export default function Hero() {
   const frameRef = useRef(null);
   const buttonRef = useRef(null);
   const messageRef = useRef(null);
+  const canvasRef = useRef(null);
+  const overlayRef = useRef(null);
+  const welcomeRef = useRef(null);
+  const floorRef = useRef(null);
 
   useEffect(() => {
     const stage = stageRef.current;
     const video = videoRef.current;
     const letters = [...stage.querySelectorAll("[data-letter]")];
+    const slides = [...floorRef.current.querySelectorAll("[data-slide]")];
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let current = 0;
     let frameId = null;
+    const film = createFrameSequence(canvasRef.current, FRAME_URLS, () =>
+      requestTick(),
+    );
 
     const getTarget = () => {
       if (reducedMotion.matches) return 0;
       const distance = stage.offsetHeight - window.innerHeight;
-      return distance > 0 ? clamp(window.scrollY / distance) : 0;
+      return distance > 0
+        ? clamp(window.scrollY / distance) * TOTAL_SCREENS
+        : 0;
     };
 
-    const render = (progress) => {
+    const render = (screen) => {
+      const progress = clamp(screen / BREAK_SCREENS);
       const fallDistance = window.innerHeight * 1.2;
 
       letters.forEach((letter, index) => {
@@ -93,9 +159,38 @@ export default function Hero() {
       // The moving background settles on the first frame of the crack clip.
       frameRef.current.style.opacity = phase(progress, [0, 0.2]);
 
-      const message = phase(progress, MESSAGE_IN);
-      messageRef.current.style.opacity = message;
-      messageRef.current.style.visibility = message ? "visible" : "hidden";
+      fade(
+        messageRef.current,
+        phase(progress, MESSAGE_IN) * (1 - phase(screen, MESSAGE_OUT)),
+      );
+
+      if (screen > 0) film.preloadKeyframes();
+      if (screen > 1) film.draw(frameAt(screen));
+      fade(canvasRef.current, phase(screen, CANVAS_IN));
+      overlayRef.current.style.opacity = 1 - phase(screen, OVERLAY_OUT);
+      fade(
+        welcomeRef.current,
+        phase(screen, WELCOME_IN) * (1 - phase(screen, WELCOME_OUT)),
+      );
+      fade(
+        floorRef.current,
+        phase(screen, FLOOR_IN) * (1 - phase(screen, FLOOR_OUT)),
+      );
+
+      // Each slide fades out completely before the next one fades in.
+      const floorOpen = floorRef.current.style.visibility === "visible";
+      const position = (screen - SLIDES_START) / SLIDE_SCREENS;
+      const lastSlide = SPLIT_IT.slides.length - 1;
+      slides.forEach((slide) => {
+        const index = Number(slide.dataset.slide);
+        const fadeIn =
+          index === 0 ? 1 : phase(position, [index, index + SLIDE_FADE]);
+        const fadeOut =
+          index === lastSlide
+            ? 0
+            : phase(position, [index + 1 - SLIDE_FADE, index + 1]);
+        fade(slide, floorOpen ? fadeIn * (1 - fadeOut) : 0);
+      });
 
       if (progress > 0.2) video.pause();
       else if (video.paused && !reducedMotion.matches) video.play().catch(() => {});
@@ -120,6 +215,7 @@ export default function Hero() {
 
     return () => {
       cancelAnimationFrame(frameId);
+      film.destroy();
       window.removeEventListener("scroll", requestTick);
       window.removeEventListener("resize", requestTick);
       reducedMotion.removeEventListener("change", requestTick);
@@ -127,7 +223,12 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className={styles.stage} id="hero" ref={stageRef}>
+    <section
+      className={styles.stage}
+      id="hero"
+      ref={stageRef}
+      style={{ "--screens": TOTAL_SCREENS + 1 }}
+    >
       <div className={styles.hero}>
         <video
           ref={videoRef}
@@ -142,7 +243,15 @@ export default function Hero() {
         </video>
         <img ref={frameRef} className={styles.frame} src={heroFrame} alt="" />
 
-        <div className={styles.overlay}></div>
+        <canvas
+          ref={canvasRef}
+          className={styles.film}
+          width="1280"
+          height="720"
+          aria-hidden="true"
+        />
+
+        <div ref={overlayRef} className={styles.overlay}></div>
 
         <div className={styles.content}>
           <h1 className={styles.title}>
@@ -161,6 +270,14 @@ export default function Hero() {
         <p ref={messageRef} className={styles.message}>
           Oh. That wasn&apos;t supposed to happen.
         </p>
+
+        <p ref={welcomeRef} className={`${styles.message} ${styles.welcome}`}>
+          <span>
+            Welcome to the <strong>real portfolio</strong>
+          </span>
+        </p>
+
+        <ProjectFloor ref={floorRef} project={SPLIT_IT} />
       </div>
     </section>
   );
