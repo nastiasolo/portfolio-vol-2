@@ -21,6 +21,7 @@ import agarthaJourney from "../assets/images/agartha/journey.webp";
 const SPLIT_IT = {
   clip: "split-it",
   floor: "Floor 4",
+  button: "4",
   title: "Split It",
   liveLink: "https://split-it-trip.vercel.app",
   githubLink: "https://github.com/nastiasolo/split-it",
@@ -53,6 +54,7 @@ const SPLIT_IT = {
 const SUPPORT_INTELLIGENCE = {
   clip: "support",
   floor: "Floor 3",
+  button: "3",
   title: "Support Intelligence",
   githubLink: "https://github.com/nastiasolo/support-intelligence",
   slides: [
@@ -86,6 +88,7 @@ const READICULOUS = {
   hallFrames: [40, 58],
   doorsClose: 1.4,
   floor: "Floor 1",
+  button: "1",
   title: "Readiculous",
   liveLink: "https://readiculous-app.vercel.app/",
   githubLink: "https://github.com/nastiasolo/readiculous",
@@ -118,6 +121,7 @@ const LEADERBOARD = {
   clip: "leaderboard",
   wide: true,
   floor: "Floor 2",
+  button: "2",
   title: "Sales Leaderboard",
   githubLink: "https://github.com/nastiasolo/leader-board",
   slides: [
@@ -154,6 +158,7 @@ const AGARTHA = {
   doorsClose: 0.5,
   wide: true,
   floor: "Basement",
+  button: "B",
   title: "Agartha",
   liveLink: "https://agartha-three.vercel.app",
   githubLink: "https://github.com/nastiasolo/agartha",

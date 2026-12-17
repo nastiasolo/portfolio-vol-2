@@ -4,27 +4,37 @@ import "@fontsource/josefin-sans/400.css";
 import styles from "./Hero.module.css";
 import backgroundVideo from "../assets/images/background.mp4";
 import heroFrame from "../assets/images/hero-frame.jpg";
+import ElevatorPanel from "../components/ElevatorPanel";
 import ProjectFloor from "../components/ProjectFloor";
 import { FLOORS } from "../data/floors";
 import { createFrameSequence } from "../utils/frameSequence";
 
 const TITLE = "Hello, World. I'm Anastasia.";
-const SUBTITLE = "Frontend-developer.";
+const SUBTITLE = "Full-stack developer.";
 
 const FRAMES_PER_CLIP = 121;
 const CLIPS = [{ clip: "crack" }, ...FLOORS];
-const FRAME_URLS = CLIPS.flatMap(({ clip, frames = FRAMES_PER_CLIP }) =>
-  Array.from(
-    { length: frames },
-    (_, i) => `/frames/${clip}/${String(i + 1).padStart(3, "0")}.webp`,
-  ),
-);
+const frameUrls = (folder) =>
+  CLIPS.flatMap(({ clip, frames = FRAMES_PER_CLIP }) =>
+    Array.from(
+      { length: frames },
+      (_, i) => `${folder}/${clip}/${String(i + 1).padStart(3, "0")}.webp`,
+    ),
+  );
+
+// Phones only ever show the middle of a landscape frame, so they get smaller
+// portrait frames cut from the same clips.
+const LANDSCAPE = { urls: frameUrls("/frames"), width: 1280, height: 720 };
+const PORTRAIT = { urls: frameUrls("/frames/mobile"), width: 480, height: 720 };
+const PORTRAIT_QUERY = "(max-aspect-ratio: 2/3)";
 
 // The whole scene is timed in "screens": 1 = one viewport height of scrolling.
 const BREAK_SCREENS = 2;
 const MESSAGE_OUT = [2.1, 2.4];
 const CANVAS_IN = [2, 2.15];
 const OVERLAY_OUT = [2.2, 2.9];
+const SKIP_IN = [0.3, 0.5];
+const PANEL_IN = [4.6, 4.9];
 const WELCOME_IN = [4.8, 5];
 const WELCOME_OUT = [5.5, 5.7];
 
@@ -142,6 +152,14 @@ export default function Hero() {
   const overlayRef = useRef(null);
   const welcomeRef = useRef(null);
   const floorRefs = useRef([]);
+  const panelRef = useRef(null);
+
+  const goToFloor = (index) => {
+    const stage = stageRef.current;
+    const distance = stage.offsetHeight - window.innerHeight;
+    const screen = TIMELINE[index].slidesStart + 0.1;
+    window.scrollTo({ top: (screen / TOTAL_SCREENS) * distance });
+  };
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -155,9 +173,24 @@ export default function Hero() {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let current = 0;
     let frameId = null;
-    const film = createFrameSequence(canvasRef.current, FRAME_URLS, () =>
-      requestTick(),
-    );
+    const portrait = window.matchMedia(PORTRAIT_QUERY);
+    const panelFloors = panelRef.current.querySelector("[data-floors]");
+    const panelButtons = [...panelFloors.children];
+
+    const createFilm = () => {
+      const { urls, width, height } = portrait.matches ? PORTRAIT : LANDSCAPE;
+      const canvas = canvasRef.current;
+      canvas.width = width;
+      canvas.height = height;
+      return createFrameSequence(canvas, urls, () => requestTick());
+    };
+    let film = createFilm();
+
+    const switchFilm = () => {
+      film.destroy();
+      film = createFilm();
+      requestTick();
+    };
 
     const getTarget = () => {
       if (reducedMotion.matches) return 0;
@@ -167,7 +200,7 @@ export default function Hero() {
         : 0;
     };
 
-    const render = (screen) => {
+    const render = (screen, isJumping) => {
       const progress = clamp(screen / BREAK_SCREENS);
       const fallDistance = window.innerHeight * 1.2;
 
@@ -199,13 +232,28 @@ export default function Hero() {
       );
 
       if (screen > 0) film.preloadKeyframes();
-      if (screen > 1) film.draw(frameAt(screen));
+      if (screen > 1) film.draw(frameAt(screen), !isJumping);
       fade(canvasRef.current, phase(screen, CANVAS_IN));
       overlayRef.current.style.opacity = 1 - phase(screen, OVERLAY_OUT);
       fade(
         welcomeRef.current,
         phase(screen, WELCOME_IN) * (1 - phase(screen, WELCOME_OUT)),
       );
+
+      fade(panelRef.current, phase(screen, SKIP_IN));
+      fade(
+        panelFloors,
+        screen > SKIP_IN[0] ? phase(screen, PANEL_IN) : 0,
+      );
+      panelButtons.forEach((button, index) => {
+        const { start, end } = TIMELINE[index];
+        if (screen >= start && screen <= end + PAUSE) {
+          button.setAttribute("aria-current", "true");
+        } else {
+          button.removeAttribute("aria-current");
+        }
+      });
+
       floors.forEach(({ element, slides, lastSlide }, floorIndex) => {
         const { open, slidesStart, close } = TIMELINE[floorIndex];
         const opacity =
@@ -235,7 +283,7 @@ export default function Hero() {
       const target = getTarget();
       current += (target - current) * 0.14;
       if (Math.abs(target - current) < 0.0005) current = target;
-      render(current);
+      render(current, Math.abs(target - current) > 1);
       frameId = current === target ? null : requestAnimationFrame(tick);
     };
 
@@ -247,6 +295,7 @@ export default function Hero() {
     window.addEventListener("scroll", requestTick, { passive: true });
     window.addEventListener("resize", requestTick);
     reducedMotion.addEventListener("change", requestTick);
+    portrait.addEventListener("change", switchFilm);
 
     return () => {
       cancelAnimationFrame(frameId);
@@ -254,6 +303,7 @@ export default function Hero() {
       window.removeEventListener("scroll", requestTick);
       window.removeEventListener("resize", requestTick);
       reducedMotion.removeEventListener("change", requestTick);
+      portrait.removeEventListener("change", switchFilm);
     };
   }, []);
 
@@ -321,6 +371,8 @@ export default function Hero() {
             }}
           />
         ))}
+
+        <ElevatorPanel ref={panelRef} floors={FLOORS} onSelect={goToFloor} />
       </div>
     </section>
   );

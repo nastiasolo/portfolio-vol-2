@@ -1,5 +1,5 @@
 import styles from "./Contacts.module.css";
-import { FaGithub, FaLinkedin, FaRegFilePdf, FaReact } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaRegFilePdf, FaReact, FaWrench } from "react-icons/fa";
 import { MdOutlineEmail } from "react-icons/md";
 import resumeFile from "../assets/resume.pdf";
 
@@ -12,7 +12,7 @@ export default function Contact() {
         <h2 className={styles.title}>Let's Connect!</h2>
         <p className={styles.subtitle}>
           I'm always open to new opportunities, collaborations, or just a
-          friendly chat about frontend development.
+          friendly chat about web development.
         </p>
 
         <div className={styles.socialGrid}>
@@ -51,6 +51,17 @@ export default function Contact() {
           >
             <FaRegFilePdf /> Download CV
           </a>
+        </div>
+
+        <div className={styles.repairBlock}>
+          <p>By the way, something broke on the way down here.</p>
+          <button
+            type="button"
+            className={styles.resumeButton}
+            onClick={() => window.scrollTo({ top: 0 })}
+          >
+            <FaWrench aria-hidden="true" /> Repair website
+          </button>
         </div>
 
         <hr className={styles.divider} />

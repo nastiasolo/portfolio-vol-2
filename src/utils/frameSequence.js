@@ -39,12 +39,16 @@ export function createFrameSequence(canvas, urls, onLoad) {
 
     // `position` can fall between two frames; they are then blended, which
     // keeps slow parts of the film smooth.
-    draw(position) {
+    // Without `prefetch` (during a long jump) it only uses what is already
+    // there, so jumping to a floor doesn't download every floor on the way.
+    draw(position, prefetch = true) {
       const index = Math.floor(position);
       const blend = Math.round((position - index) * 20) / 20;
-      load(index);
-      for (let i = 1; i <= AHEAD; i++) load(index + i);
-      for (let i = 1; i <= BEHIND; i++) load(index - i);
+      if (prefetch) {
+        load(index);
+        for (let i = 1; i <= AHEAD; i++) load(index + i);
+        for (let i = 1; i <= BEHIND; i++) load(index - i);
+      }
 
       for (const key of cache.keys()) {
         if (key % KEYFRAME_STEP && Math.abs(key - index) > KEEP) {

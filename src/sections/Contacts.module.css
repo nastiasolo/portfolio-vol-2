@@ -83,6 +83,21 @@
   box-shadow: 0 4px 12px rgba(0, 112, 243, 0.2);
 }
 
+.repairBlock {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  margin-bottom: 3rem;
+  color: var(--text-secondary);
+}
+
+/* Nothing breaks without the scroll animation, so there is nothing to repair. */
+@media (prefers-reduced-motion: reduce) {
+  .repairBlock {
+    display: none;
+  }
+}
+
 .divider {
   border: 0;
   height: 1px;

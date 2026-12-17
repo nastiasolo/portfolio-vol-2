@@ -1,4 +1,4 @@
-# 🚀 Frontend Developer Portfolio
+# 🚀 Full-Stack Developer Portfolio
 
 This is my personal portfolio website, built to showcase my technical skills, creative projects, and professional journey. It features a modern, responsive design with full dark/light mode support and a smooth user experience.
 
