@@ -48,7 +48,7 @@ const TECH_STACK = [
 ];
 
 const LANGUAGES = [
-  { name: "English", level: "Advanced" },
+  { name: "English", level: "Fluent" },
   { name: "Russian", level: "Native" },
   { name: "Danish", level: "Intermediate (ongoing)" },
 ];
