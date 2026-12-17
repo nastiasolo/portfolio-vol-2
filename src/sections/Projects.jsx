@@ -2,6 +2,7 @@ import styles from "./Projects.module.css";
 import ProjectCard from "../components/ProjectCard";
 
 import splitItImg from "../assets/images/split-it.webp";
+import supportImg from "../assets/images/support.webp";
 import eventAppImg from "../assets/images/event-app.png";
 import spaceGalacticaImg from "../assets/images/space-galactica.png";
 import expenseTrackerImg from "../assets/images/expense-tracker.png";
@@ -52,6 +53,22 @@ const PROJECTS = [
     image: splitItImg,
     liveLink: "https://split-it-trip.vercel.app",
     githubLink: "https://github.com/nastiasolo/split-it",
+  },
+  {
+    id: 7,
+    title: "Support Intelligence",
+    description:
+      "A prototype AI operations tool that anonymizes customer support transcripts locally, then analyzes why an AI support agent failed.",
+    features: [
+      "Personal data is detected and replaced with labels before any AI call.",
+      "The server scans again and blocks the request if anything is left.",
+      "A person reviews and confirms every transcript.",
+      "Dashboard with resolution rate, issue categories and failure types.",
+    ],
+    stack: ["React", "TypeScript", "Python", "FastAPI", "Presidio", "OpenAI"],
+    image: supportImg,
+    liveLink: null,
+    githubLink: "https://github.com/nastiasolo/support-intelligence",
   },
   {
     id: 1,

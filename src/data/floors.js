@@ -1,9 +1,14 @@
 import overview from "../assets/images/split-it/overview.webp";
 import addExpense from "../assets/images/split-it/add-expense.webp";
-import settleUp from "../assets/images/split-it/settle-up.webp";
 import history from "../assets/images/split-it/history.webp";
 
-export const SPLIT_IT = {
+import dashboard from "../assets/images/support/dashboard.webp";
+import anonymized from "../assets/images/support/anonymized.webp";
+import review from "../assets/images/support/review.webp";
+
+// To add a floor: put its 121 frames in public/frames/<clip> and add it here.
+const SPLIT_IT = {
+  clip: "split-it",
   floor: "Floor 4",
   title: "Split It",
   liveLink: "https://split-it-trip.vercel.app",
@@ -24,14 +29,6 @@ export const SPLIT_IT = {
       note: "155 currencies",
     },
     {
-      image: settleUp,
-      focus: "72%", // part of the screenshot shown on mobile
-      alt: "Suggested payments that settle the whole trip",
-      heading: "Fewer payments, fewer awkward chats.",
-      text: "The app turns a whole trip of shared costs into a short list of payments. One tap copies the summary for the group chat.",
-      note: "4 friends never need more than 3 payments",
-    },
-    {
       image: history,
       focus: "88%",
       alt: "Expense details with the split and the change history",
@@ -41,3 +38,35 @@ export const SPLIT_IT = {
     },
   ],
 };
+
+const SUPPORT_INTELLIGENCE = {
+  clip: "support",
+  floor: "Floor 3",
+  title: "Support Intelligence",
+  githubLink: "https://github.com/nastiasolo/support-intelligence",
+  slides: [
+    {
+      image: dashboard,
+      alt: "Dashboard with the AI resolution rate and the most common issues",
+      heading: "Why did the AI agent fail?",
+      text: "A prototype for teams that run AI customer support. It reads call transcripts and shows what went wrong, why, and what to fix.",
+      note: "React · TypeScript · FastAPI · OpenAI",
+    },
+    {
+      image: anonymized,
+      alt: "The same transcript with personal data replaced by labels",
+      heading: "The story stays. The person doesn't.",
+      text: "Real calls contain names, phone numbers and bank details. They are found locally and become labels like <PERSON>, before any AI sees the text.",
+      note: "Presidio · spaCy · custom Danish recognizers",
+    },
+    {
+      image: review,
+      alt: "Privacy review with a confirmation step and a list of hidden items",
+      heading: "Two checks before anything leaves.",
+      text: "A person confirms the text, then the server scans it again. If it still finds personal data, the request to OpenAI is never made.",
+      note: "Automated tests cover that guard",
+    },
+  ],
+};
+
+export const FLOORS = [SPLIT_IT, SUPPORT_INTELLIGENCE];
