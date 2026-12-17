@@ -38,6 +38,19 @@
   border-radius: 0.9rem;
 }
 
+/* Landscape screenshots need a wider card. */
+.wide {
+  width: min(68rem, calc(100% - 2rem));
+}
+
+.wide .image {
+  width: min(34rem, 45vw);
+  height: auto;
+  aspect-ratio: 1.6;
+  object-fit: cover;
+  object-position: top;
+}
+
 .body {
   flex: 1;
   min-width: 0;
@@ -125,6 +138,10 @@
     height: 30vh;
     object-fit: cover;
     object-position: 50% var(--focus, 0%);
+  }
+
+  .wide .image {
+    width: 100%;
   }
 
   .floor .title {

@@ -3,10 +3,10 @@ import styles from "./ProjectFloor.module.css";
 // One elevator floor. The parent shows and hides the elements marked with
 // data-slide as the visitor scrolls.
 export default function ProjectFloor({ project, ref }) {
-  const { floor, title, slides, liveLink, githubLink } = project;
+  const { floor, title, slides, liveLink, githubLink, wide } = project;
 
   return (
-    <article ref={ref} className={styles.floor}>
+    <article ref={ref} className={`${styles.floor} ${wide ? styles.wide : ""}`}>
       <div className={styles.images}>
         {slides.map((slide, index) => (
           <img
@@ -14,8 +14,8 @@ export default function ProjectFloor({ project, ref }) {
             className={styles.image}
             src={slide.image}
             alt={slide.alt}
-            width="468"
-            height="1013"
+            width={wide ? 1100 : 468}
+            height={wide ? 688 : 1013}
             style={{ "--focus": slide.focus }}
             data-slide={index}
           />

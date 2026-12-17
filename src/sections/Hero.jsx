@@ -12,10 +12,10 @@ const TITLE = "Hello, World. I'm Anastasia.";
 const SUBTITLE = "Frontend-developer.";
 
 const FRAMES_PER_CLIP = 121;
-const CLIPS = ["crack", ...FLOORS.map((floor) => floor.clip)];
-const FRAME_URLS = CLIPS.flatMap((clip) =>
+const CLIPS = [{ clip: "crack" }, ...FLOORS];
+const FRAME_URLS = CLIPS.flatMap(({ clip, frames = FRAMES_PER_CLIP }) =>
   Array.from(
-    { length: FRAMES_PER_CLIP },
+    { length: frames },
     (_, i) => `/frames/${clip}/${String(i + 1).padStart(3, "0")}.webp`,
   ),
 );
@@ -40,8 +40,10 @@ const HALL_FRAMES = [46, 79];
 
 const TIMELINE = [];
 let nextStart = FIRST_FLOOR;
-FLOORS.forEach((floor, index) => {
-  const open = nextStart + DOORS_OPEN;
+let nextFrame = FRAMES_PER_CLIP;
+FLOORS.forEach((floor) => {
+  const frames = floor.frames ?? FRAMES_PER_CLIP;
+  const open = nextStart + (floor.doorsOpen ?? DOORS_OPEN);
   const slidesStart = open + 0.3;
   const close = slidesStart + floor.slides.length * SLIDE_SCREENS + 0.1;
   const end = close + (floor.doorsClose ?? DOORS_CLOSE);
@@ -51,10 +53,12 @@ FLOORS.forEach((floor, index) => {
     slidesStart,
     close,
     end,
-    firstFrame: (index + 1) * FRAMES_PER_CLIP,
+    firstFrame: nextFrame,
+    lastFrame: nextFrame + frames - 1,
     hallFrames: floor.hallFrames ?? HALL_FRAMES,
   });
   nextStart = end + PAUSE;
+  nextFrame += frames;
 });
 const TOTAL_SCREENS = nextStart;
 
@@ -62,11 +66,11 @@ const TOTAL_SCREENS = nextStart;
 const FILM = [
   [2.2, 0],
   [5.1, FRAMES_PER_CLIP - 1],
-  ...TIMELINE.flatMap(({ start, open, close, end, firstFrame, hallFrames }) => [
+  ...TIMELINE.flatMap(({ start, open, close, end, firstFrame, lastFrame, hallFrames }) => [
     [start, firstFrame],
     [open, firstFrame + hallFrames[0]],
     [close, firstFrame + hallFrames[1]],
-    [end, firstFrame + FRAMES_PER_CLIP - 1],
+    [end, lastFrame],
   ]),
 ];
 

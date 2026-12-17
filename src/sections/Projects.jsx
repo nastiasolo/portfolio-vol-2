@@ -3,6 +3,8 @@ import ProjectCard from "../components/ProjectCard";
 
 import splitItImg from "../assets/images/split-it.webp";
 import supportImg from "../assets/images/support.webp";
+import leaderboardImg from "../assets/images/leaderboard/leaderboard.webp";
+import agarthaImg from "../assets/images/agartha/hero.webp";
 import eventAppImg from "../assets/images/event-app.png";
 import spaceGalacticaImg from "../assets/images/space-galactica.png";
 import expenseTrackerImg from "../assets/images/expense-tracker.png";
@@ -69,6 +71,38 @@ const PROJECTS = [
     image: supportImg,
     liveLink: null,
     githubLink: "https://github.com/nastiasolo/support-intelligence",
+  },
+  {
+    id: 8,
+    title: "Agartha",
+    description:
+      "A cinematic scroll experience about Agartha, the legendary kingdom said to lie beneath the Earth.",
+    features: [
+      "363-frame film on a canvas, controlled by scrolling.",
+      "Frames load on demand around the current position.",
+      "Interactive map, accordions and an optional soundscape.",
+      "Keyboard support and a reduced-motion version.",
+    ],
+    stack: ["HTML", "CSS", "JavaScript", "Canvas"],
+    image: agarthaImg,
+    liveLink: "https://agartha-three.vercel.app",
+    githubLink: "https://github.com/nastiasolo/agartha",
+  },
+  {
+    id: 9,
+    title: "Sales Leaderboard",
+    description:
+      "A full-stack demo app where employees record sales and commissions, compare results, and admins manage the team. It uses fictional data.",
+    features: [
+      "Rankings for the current week, month or year.",
+      "JWT login with employee, admin and display accounts.",
+      "Read-only screen for the office that refreshes by itself.",
+      "Admins manage employees and all sales.",
+    ],
+    stack: ["React", "Node.js", "Express", "PostgreSQL", "JWT"],
+    image: leaderboardImg,
+    liveLink: null,
+    githubLink: "https://github.com/nastiasolo/leader-board",
   },
   {
     id: 1,

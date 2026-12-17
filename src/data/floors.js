@@ -8,8 +8,16 @@ import review from "../assets/images/support/review.webp";
 import library from "../assets/images/readiculous/library.webp";
 import progress from "../assets/images/readiculous/progress.webp";
 import challenges from "../assets/images/readiculous/challenges.webp";
+import ranking from "../assets/images/leaderboard/leaderboard.webp";
+import mySales from "../assets/images/leaderboard/dashboard.webp";
+import display from "../assets/images/leaderboard/display.webp";
+import agarthaHero from "../assets/images/agartha/hero.webp";
+import agarthaDescent from "../assets/images/agartha/descent.webp";
+import agarthaJourney from "../assets/images/agartha/journey.webp";
 
-// To add a floor: put its 121 frames in public/frames/<clip> and add it here.
+// To add a floor: put its frames in public/frames/<clip> and add it here.
+// Optional: `wide` for landscape screenshots, `hallFrames` for the part of the
+// clip behind the card, `doorsOpen` / `doorsClose` for timing in screens.
 const SPLIT_IT = {
   clip: "split-it",
   floor: "Floor 4",
@@ -106,4 +114,78 @@ const READICULOUS = {
   ],
 };
 
-export const FLOORS = [SPLIT_IT, SUPPORT_INTELLIGENCE, READICULOUS];
+const LEADERBOARD = {
+  clip: "leaderboard",
+  wide: true,
+  floor: "Floor 2",
+  title: "Sales Leaderboard",
+  githubLink: "https://github.com/nastiasolo/leader-board",
+  slides: [
+    {
+      image: ranking,
+      alt: "Leaderboard ranking employees by sales this month",
+      heading: "Who's winning this month?",
+      text: "A full-stack app where a sales team records its deals and sees who leads this week, this month or this year.",
+      note: "React · Node.js · Express · PostgreSQL",
+    },
+    {
+      image: mySales,
+      alt: "Sales dashboard with a form and a list of past sales",
+      heading: "Your sales. Nobody else's.",
+      text: "Employees can edit only their own entries, and admins manage the whole team. The server checks every request, not just the buttons.",
+      note: "JWT login · three roles",
+    },
+    {
+      image: display,
+      alt: "Large read-only leaderboard for a shared screen",
+      heading: "Built for the office wall.",
+      text: "A read-only view for the big screen refreshes by itself. If the connection drops, the last results stay up instead of an error.",
+      note: "Screenshots use fictional data",
+    },
+  ],
+};
+
+// The last stop: the film ends in the city, so the doors never close.
+const AGARTHA = {
+  clip: "agartha",
+  frames: 84,
+  hallFrames: [69, 83],
+  doorsOpen: 1.9,
+  doorsClose: 0.5,
+  wide: true,
+  floor: "Basement",
+  title: "Agartha",
+  liveLink: "https://agartha-three.vercel.app",
+  githubLink: "https://github.com/nastiasolo/agartha",
+  slides: [
+    {
+      image: agarthaHero,
+      alt: "Agartha opening screen with the title The world below",
+      heading: "It all started down here.",
+      text: "A cinematic scroll story about the legendary kingdom beneath the Earth, and the project that inspired this elevator.",
+      note: "HTML · CSS · JavaScript · no framework",
+    },
+    {
+      image: agarthaDescent,
+      alt: "The scroll descent with a legend caption",
+      heading: "363 frames. No long wait.",
+      text: "Scrolling plays the film on a canvas. Only the frames around you are loaded, so the page never downloads the whole sequence up front.",
+      note: "No dependencies, no build step",
+    },
+    {
+      image: agarthaJourney,
+      alt: "Interactive map of Agartha",
+      heading: "A legend anyone can explore.",
+      text: "An interactive map that works with mouse, touch and keyboard, a soundscape you choose to turn on, and a calm version without motion.",
+      note: "Responsive · accessible",
+    },
+  ],
+};
+
+export const FLOORS = [
+  SPLIT_IT,
+  SUPPORT_INTELLIGENCE,
+  LEADERBOARD,
+  READICULOUS,
+  AGARTHA,
+];
