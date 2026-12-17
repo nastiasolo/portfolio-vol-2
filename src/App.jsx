@@ -15,8 +15,8 @@ function App() {
       <div>
         <Navbar />
         <Hero />
-        <Skills />
         <Projects />
+        <Skills />
         <Contacts />
       </div>
     </ThemeProvider>

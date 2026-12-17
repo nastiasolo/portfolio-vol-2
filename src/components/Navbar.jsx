@@ -43,11 +43,11 @@ export default function Navbar() {
           <a href="#hero" className={styles.link} onClick={closeMenu}>
             Up
           </a>
-          <a href="#skills" className={styles.link} onClick={closeMenu}>
-            Skills
-          </a>
           <a href="#projects" className={styles.link} onClick={closeMenu}>
             Projects
+          </a>
+          <a href="#skills" className={styles.link} onClick={closeMenu}>
+            Skills
           </a>
           <a href="#contact" className={styles.link} onClick={closeMenu}>
             Contact

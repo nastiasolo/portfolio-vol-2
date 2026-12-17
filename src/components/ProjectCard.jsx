@@ -1,70 +1,51 @@
+import { FiArrowUpRight } from "react-icons/fi";
 import styles from "./ProjectCard.module.css";
 
-export default function ProjectCard({ project, isFeatured }) {
+export default function ProjectCard({ project }) {
+  const { title, description, stack, image, liveLink, githubLink } = project;
+
   return (
-    <div
-      className={`${styles.projectCard} ${isFeatured ? styles.featuredCard : ""}`}
-    >
+    <article className={styles.card}>
       <div className={styles.imageWrapper}>
-        <picture>
-          {isFeatured && project.imageMobile && (
-            <source media="(max-width: 899px)" srcSet={project.imageMobile} />
-          )}
-          <img
-            src={project.image}
-            alt={project.title}
-            className={styles.projectImage}
-          />
-        </picture>
-        <div className={styles.imageOverlay}>
-          <span>Click for details coming soon</span>
-        </div>
+        <img
+          src={image}
+          alt={`${title} interface`}
+          className={styles.image}
+          loading="lazy"
+        />
       </div>
 
-      <div className={styles.cardContent}>
-        <h3 className={styles.projectTitle}>{project.title}</h3>
-        <p className={styles.projectDescription}>{project.description}</p>
+      <div className={styles.content}>
+        <h3 className={styles.title}>{title}</h3>
+        <p className={styles.description}>{description}</p>
 
-        <div className={styles.featuresBlock}>
-          <h4>Key Features:</h4>
-          <ul className={styles.featuresList}>
-            {project.features.map((feature, index) => (
-              <li key={index}>✔ {feature}</li>
-            ))}
-          </ul>
-        </div>
-
-        <div className={styles.stackContainer}>
-          {project.stack.map((tech, index) => (
-            <span key={index} className={styles.techBadge}>
-              {tech}
-            </span>
+        <ul className={styles.stack} aria-label="Technologies">
+          {stack.map((tech) => (
+            <li key={tech}>{tech}</li>
           ))}
-        </div>
+        </ul>
 
-        <div className={styles.linksContainer}>
-          {project.liveLink && project.liveLink !== "#" && (
+        <div className={styles.links}>
+          {liveLink && (
             <a
-              href={project.liveLink}
+              href={liveLink}
               target="_blank"
               rel="noopener noreferrer"
-              className={styles.btnLive}
+              aria-label={`${title}: live demo`}
             >
-              Live Demo
+              Live demo <FiArrowUpRight aria-hidden="true" />
             </a>
           )}
-          {project.githubLink && project.githubLink !== "#" && (
-            <a
-              href={project.githubLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.btnGithub}
-            >
-              GitHub
-            </a>
-          )}
+          <a
+            href={githubLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${title}: GitHub`}
+          >
+            GitHub <FiArrowUpRight aria-hidden="true" />
+          </a>
         </div>
       </div>
-    </div>
+    </article>
   );
 }

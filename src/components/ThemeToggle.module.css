@@ -18,11 +18,11 @@
 }
 
 .iconMoon {
-  color: var(--accent-color);
+  color: var(--accent-text);
   animation: spin 0.4s ease-out;
 }
 .iconSun {
-  color: var(--accent-color);
+  color: var(--accent-text);
   animation: spin 0.4s ease-out;
 }
 

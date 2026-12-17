@@ -1,141 +1,166 @@
 .footer {
-  padding: 5rem 2rem 2rem 2rem;
-  background-color: var(--bg-secondary, #fafafa);
-  border-top: 1px solid var(--border-color, #eee);
-  text-align: center;
-  transition:
-    background-color 0.3s ease,
-    border-color 0.3s ease;
+  padding: 4rem 1.5rem 2rem;
+  background: var(--bg-primary);
+  text-align: left;
 }
 
-.container {
-  max-width: 600px;
+.panel {
+  display: grid;
+  grid-template-columns: 1fr 15rem;
+  align-items: center;
+  gap: 3rem;
+  max-width: 1160px;
   margin: 0 auto;
+  padding: 2.5rem 3rem;
+  border-radius: 1.5rem;
+  color: #fff;
+  background: var(--panel);
 }
 
-.title {
-  font-size: 2.2rem;
-  margin-bottom: 1rem;
-  color: var(--text-primary, #333);
+.panel .title {
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  color: #fff;
 }
 
 .subtitle {
-  font-size: 1.05rem;
-  color: var(--text-secondary, #666);
-  line-height: 1.6;
-  margin-bottom: 2.5rem;
+  max-width: 32rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: #e6dbfb;
 }
 
-.socialGrid {
+.actions {
   display: flex;
-  justify-content: center;
-  gap: 2rem;
-  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
 }
 
-.iconLink {
-  font-size: 2.2rem;
-  color: var(--text-secondary, #777);
-  transition:
-    transform 0.2s ease,
-    color 0.2s ease;
-  display: inline-flex;
-  align-items: center;
-}
-
-.iconLink:hover {
-  transform: translateY(-5px);
-}
-
-.iconLink[aria-label="GitHub"]:hover {
-  color: #dd62e8;
-}
-.iconLink[aria-label="LinkedIn"]:hover {
-  color: #0077b5;
-}
-.iconLink[aria-label="Telegram"]:hover {
-  color: #229ed9;
-}
-.iconLink[aria-label="Email"]:hover {
-  color: #ea4335;
-}
-
-.resumeBlock {
-  margin-bottom: 3rem;
-}
-
-.resumeButton {
+.primary,
+.secondary {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  border: 2px solid var(--accent-color);
-  color: var(--accent-color);
-  border-radius: 8px;
-  font-weight: 600;
+  padding: 0.6rem 1.15rem;
   font-size: 0.95rem;
-  transition: all 0.2s ease;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  font-weight: 600;
+  color: #fff;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
-.resumeButton:hover {
-  background-color: var(--accent-color);
-  color: white;
-  box-shadow: 0 4px 12px rgba(0, 112, 243, 0.2);
+.footer .primary,
+.secondary:hover {
+  color: #2d1463;
+  background: #fff;
 }
 
-.repairBlock {
+.footer .primary:hover {
+  color: #fff;
+  background: transparent;
+}
+
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid transparent;
+}
+
+.social a:hover {
+  border-color: currentColor;
+}
+
+.social svg {
+  font-size: 1.2rem;
+}
+
+.repair {
   display: grid;
   justify-items: center;
   gap: 0.75rem;
-  margin-bottom: 3rem;
-  color: var(--text-secondary);
+  font-size: 0.92rem;
+  text-align: center;
+  color: #e6dbfb;
 }
 
-/* Nothing breaks without the scroll animation, so there is nothing to repair. */
-@media (prefers-reduced-motion: reduce) {
-  .repairBlock {
-    display: none;
-  }
+.elevator {
+  width: 8rem;
+  height: 10.5rem;
+  object-fit: cover;
+  border: 1px solid #ffe2ac;
+  border-radius: 4rem 4rem 0 0;
 }
 
-.divider {
-  border: 0;
-  height: 1px;
-  background-color: var(--border-color, #eee);
-  margin-bottom: 1.5rem;
+.panel a:focus-visible,
+.panel button:focus-visible {
+  outline-color: #fff;
 }
 
 .copyright {
-  margin-top: 2rem;
-  text-align: center;
-  color: var(--text-secondary);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  max-width: 1160px;
+  margin: 2rem auto 0;
   font-size: 0.9rem;
+  color: var(--text-secondary);
 }
 
 .copyright p {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 0.5rem;
 }
 
 .reactIcon {
-  color: #61dafb;
   font-size: 1.2rem;
-
+  color: #61dafb;
   animation: rotateReact 10s linear infinite;
 }
 
 @keyframes rotateReact {
-  from {
-    transform: rotate(0deg);
-  }
   to {
     transform: rotate(360deg);
   }
 }
 
-.reactIcon:hover {
-  color: #0070f3;
-  transition: color 0.3s ease;
+@media (max-width: 860px) {
+  .footer {
+    padding: 3rem 1rem 1.5rem;
+  }
+
+  .panel {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 2rem 1.5rem;
+  }
+}
+
+/* Nothing breaks without the scroll animation, so there is nothing to repair. */
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    grid-template-columns: 1fr;
+  }
+
+  .repair {
+    display: none;
+  }
+
+  .reactIcon {
+    animation: none;
+  }
 }

@@ -25,3 +25,6 @@ dist-ssr
 
 # Raw Kling clips and source images (only the processed frames are used)
 kling/
+
+# Design references
+portf-ref*
