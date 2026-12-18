@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import "@fontsource/josefin-sans/300.css";
 import "@fontsource/josefin-sans/400.css";
 import styles from "./Hero.module.css";
@@ -30,6 +30,10 @@ const LANDSCAPE = { urls: frameUrls("/frames"), width: 1280, height: 720 };
 const PORTRAIT = { urls: frameUrls("/frames/mobile"), width: 480, height: 720 };
 const PORTRAIT_QUERY = "(max-aspect-ratio: 2/3)";
 
+// Phones and tablets get a still background: when they refuse to autoplay (low
+// power mode, for example), they draw a play button over the video.
+const TOUCH_QUERY = "(pointer: coarse), (max-width: 700px)";
+
 // The whole scene is timed in "screens": 1 = one viewport height of scrolling.
 const BREAK_SCREENS = 2;
 const MESSAGE_OUT = [2.1, 2.4];
@@ -41,6 +45,7 @@ const SKIP_IN = [0.3, 0.5];
 const PANEL_IN = [4.6, 4.9];
 const WELCOME_IN = [4.8, 5];
 const WELCOME_OUT = [5.9, 6.1];
+const SCROLL_HINT_OUT = 0.3;
 
 // Every floor has the same rhythm, counted from the moment it starts: the doors
 // open, the slides change while the film runs slowly, and the doors close.
@@ -164,6 +169,7 @@ function FallingText({ text }) {
 export default function Hero() {
   const { soundRef } = useSiteSound();
   const stageRef = useRef(null);
+  const [isTouch] = useState(() => window.matchMedia(TOUCH_QUERY).matches);
   const videoRef = useRef(null);
   const frameRef = useRef(null);
   const buttonRef = useRef(null);
@@ -206,6 +212,9 @@ export default function Hero() {
     const portrait = window.matchMedia(PORTRAIT_QUERY);
     const panelFloors = panelRef.current.querySelector("[data-floors]");
     const panelButtons = [...panelFloors.children];
+    const scrollHint = panelRef.current.querySelector("[data-scroll-hint]");
+    const lastFloor = TIMELINE.at(-1);
+    let hasVideoStarted = false;
 
     const createFilm = () => {
       const { urls, width, height } = portrait.matches ? PORTRAIT : LANDSCAPE;
@@ -254,7 +263,9 @@ export default function Hero() {
       button.style.visibility = fall === 1 ? "hidden" : "";
 
       // The moving background settles on the first frame of the crack clip.
-      frameRef.current.style.opacity = phase(progress, [0, 0.2]);
+      // Without a playing video the still frame simply stays.
+      frameRef.current.style.opacity =
+        hasVideoStarted && !video.paused ? phase(progress, [0, 0.2]) : 1;
 
       fade(
         messageRef.current,
@@ -275,6 +286,13 @@ export default function Hero() {
       fade(
         panelFloors,
         screen > SKIP_IN[0] ? phase(screen, PANEL_IN) : 0,
+      );
+      // Takes over from the welcome text and stays until the last card leaves.
+      fade(
+        scrollHint,
+        phase(screen, WELCOME_OUT) *
+          (1 -
+            phase(screen, [lastFloor.close - SCROLL_HINT_OUT, lastFloor.close])),
       );
       panelButtons.forEach((button, index) => {
         const { start, end } = TIMELINE[index];
@@ -306,6 +324,7 @@ export default function Hero() {
         });
       });
 
+      if (!video) return;
       if (progress > 0.2) video.pause();
       else if (video.paused && !reducedMotion.matches) video.play().catch(() => {});
     };
@@ -345,7 +364,13 @@ export default function Hero() {
       if (frameId === null) frameId = requestAnimationFrame(tick);
     };
 
+    const handlePlaying = () => {
+      hasVideoStarted = true;
+      requestTick();
+    };
+
     requestTick();
+    video?.addEventListener("playing", handlePlaying);
     window.addEventListener("scroll", requestTick, { passive: true });
     window.addEventListener("resize", requestTick);
     reducedMotion.addEventListener("change", requestTick);
@@ -354,6 +379,7 @@ export default function Hero() {
     return () => {
       cancelAnimationFrame(frameId);
       film.destroy();
+      video?.removeEventListener("playing", handlePlaying);
       window.removeEventListener("scroll", requestTick);
       window.removeEventListener("resize", requestTick);
       reducedMotion.removeEventListener("change", requestTick);
@@ -369,17 +395,19 @@ export default function Hero() {
       style={{ "--screens": TOTAL_SCREENS + 1 }}
     >
       <div className={styles.hero}>
-        <video
-          ref={videoRef}
-          className={styles.videoBg}
-          poster={heroFrame}
-          loop
-          muted
-          autoPlay
-          playsInline
-        >
-          <source src={backgroundVideo} type="video/mp4" />
-        </video>
+        {!isTouch && (
+          <video
+            ref={videoRef}
+            className={styles.videoBg}
+            poster={heroFrame}
+            loop
+            muted
+            autoPlay
+            playsInline
+          >
+            <source src={backgroundVideo} type="video/mp4" />
+          </video>
+        )}
         <img ref={frameRef} className={styles.frame} src={heroFrame} alt="" />
 
         <canvas

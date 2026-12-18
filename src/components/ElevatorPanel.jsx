@@ -1,3 +1,4 @@
+import { FaChevronDown } from "react-icons/fa";
 import styles from "./ElevatorPanel.module.css";
 
 // Elevator buttons: jump to any floor, or skip the ride. The parent fades the
@@ -5,6 +6,10 @@ import styles from "./ElevatorPanel.module.css";
 export default function ElevatorPanel({ floors, onSelect, ref }) {
   return (
     <nav ref={ref} className={styles.panel} aria-label="Project floors">
+      <p className={styles.scrollHint} data-scroll-hint>
+        This elevator runs on scrolling
+        <FaChevronDown aria-hidden="true" />
+      </p>
       <div className={styles.floors} data-floors>
         {floors.map(({ floor, title, button }, index) => (
           <button

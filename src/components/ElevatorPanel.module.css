@@ -13,6 +13,11 @@
   visibility: hidden;
 }
 
+/* Only phones need it: there the floor buttons look like the way around. */
+.scrollHint {
+  display: none;
+}
+
 .floors {
   display: flex;
   flex-direction: column;
@@ -100,7 +105,51 @@
     flex-direction: row;
   }
 
+  .scrollHint {
+    position: absolute;
+    bottom: calc(100% + 0.6rem);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.9rem 0.3rem;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    color: #ffe2ac;
+    background: rgba(12, 8, 28, 0.85);
+    pointer-events: none;
+  }
+
+  .scrollHint svg {
+    flex: none;
+    width: 0.75rem;
+    height: 0.75rem;
+    max-width: none;
+    animation: nudge 1.6s ease-in-out infinite;
+  }
+
   .button::before {
     display: none;
+  }
+}
+
+/* No room between the card and the buttons on the smallest screens. */
+@media (max-width: 700px) and (max-height: 640px), (max-width: 350px) {
+  .scrollHint {
+    display: none;
+  }
+}
+
+@keyframes nudge {
+  50% {
+    transform: translateY(0.25rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrollHint svg {
+    animation: none;
   }
 }
