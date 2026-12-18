@@ -9,11 +9,11 @@ const CHECKS = [
   { mark: "?", text: "Checking elevator… what elevator?", odd: true },
 ];
 
-const TYPE_SPEED = 28; // ms per letter
-const CHECKS_START = COMMAND.length * TYPE_SPEED + 120;
-const CHECK_GAP = 200;
-const DONE_AT = 1450;
-const LEAVE_AT = 2000; // always the same, however fast the page loads
+const TYPE_SPEED = 45; // ms per letter
+const CHECKS_START = COMMAND.length * TYPE_SPEED + 250;
+const CHECK_GAP = 450; // time to read each line
+const DONE_AT = 3000; // the elevator line gets a little longer
+const LEAVE_AT = 3700; // always the same, however fast the page loads
 const EXIT_TIME = 700;
 const BAR_LENGTH = 20;
 
