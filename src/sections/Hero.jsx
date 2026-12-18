@@ -181,6 +181,16 @@ export default function Hero() {
     window.scrollTo({ top: (screen / TOTAL_SCREENS) * distance });
   };
 
+  // Lands in the middle of the slide, where it is fully visible. The scene
+  // eases there, so the slides change just as they do when scrolling.
+  const goToSlide = (floorIndex, slideIndex) => {
+    const stage = stageRef.current;
+    const distance = stage.offsetHeight - window.innerHeight;
+    const screen =
+      TIMELINE[floorIndex].slidesStart + (slideIndex + 0.5) * SLIDE_SCREENS;
+    window.scrollTo({ top: (screen / TOTAL_SCREENS) * distance });
+  };
+
   useEffect(() => {
     const stage = stageRef.current;
     const video = videoRef.current;
@@ -414,6 +424,7 @@ export default function Hero() {
           <ProjectFloor
             key={floor.clip}
             project={floor}
+            onSelectSlide={(slideIndex) => goToSlide(index, slideIndex)}
             ref={(element) => {
               floorRefs.current[index] = element;
             }}

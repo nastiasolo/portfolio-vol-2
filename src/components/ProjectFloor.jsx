@@ -1,8 +1,8 @@
 import styles from "./ProjectFloor.module.css";
 
 // One elevator floor. The parent shows and hides the elements marked with
-// data-slide as the visitor scrolls.
-export default function ProjectFloor({ project, ref }) {
+// data-slide as the visitor scrolls; the dots scroll to a slide.
+export default function ProjectFloor({ project, onSelectSlide, ref }) {
   const { floor, title, slides, liveLink, githubLink, wide } = project;
 
   return (
@@ -47,11 +47,19 @@ export default function ProjectFloor({ project, ref }) {
               GitHub
             </a>
           )}
-          <div className={styles.dots} aria-hidden="true">
+          <div className={styles.dots}>
             {slides.map((slide, index) => (
-              <span key={slide.heading} className={styles.dot}>
-                <span data-slide={index} />
-              </span>
+              <button
+                key={slide.heading}
+                type="button"
+                className={styles.dotButton}
+                aria-label={`${title}, slide ${index + 1} of ${slides.length}: ${slide.heading}`}
+                onClick={() => onSelectSlide(index)}
+              >
+                <span className={styles.dot}>
+                  <span data-slide={index} />
+                </span>
+              </button>
             ))}
           </div>
         </div>
