@@ -2,35 +2,49 @@
   width: 100%;
 }
 
+/* Two accents with fixed jobs, the same in every part of the site:
+   violet is the brand (headings, borders, icons, panels), lime is the action
+   (the main button and the tech stack).
+   --accent-color fills shapes (white text on top); --accent-text is for text,
+   icons and borders on the page background. */
 :root,
-body.light {
-  --accent-color: rgb(70, 3, 125);
-  --bg-primary: #ffffff;
-  --bg-secondary: #fafafa;
-  --bg-card: #ffffff;
-  --text-primary: #333333;
-  --text-secondary: #666666;
-  --text-tag: #555555;
-  --bg-tag: #f0f0f0;
-  --border-color: #020101;
-  --bg-navbar: rgba(255, 255, 255, 0.8);
+body.dark {
+  color-scheme: dark;
+  --accent-color: #7340d6;
+  --accent-text: #bfa3ff;
+  --bg-primary: #0f0919;
+  --bg-secondary: #0f0919;
+  --bg-card: #191027;
+  --text-primary: #f4effd;
+  --text-secondary: #b5aac8;
+  --text-tag: #cfc4e2;
+  --bg-tag: #2a1c40;
+  --border-color: #35264e;
+  --bg-navbar: rgba(15, 9, 25, 0.82);
+  --panel: linear-gradient(140deg, #6a38cc, #45208f 60%, #2d1463);
+  --action: #c8f560;
+  --on-action: #14101f;
 }
 
-body.dark {
-  --accent-color: rgb(157, 77, 222);
-  --bg-primary: #0f172a;
-  --bg-secondary: #1e293b;
-  --bg-card: #1e293b;
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-tag: #555555;
-  --bg-tag: #f0f0f0;
-  --border-color: #e5bdff;
-  --bg-navbar: rgba(15, 23, 42, 0.8);
+body.light {
+  color-scheme: light;
+  --accent-color: #6330c4;
+  --accent-text: #6330c4;
+  --bg-primary: #f5f1fc;
+  --bg-secondary: #f5f1fc;
+  --bg-card: #ffffff;
+  --text-primary: #1e1233;
+  --text-secondary: #5d5072;
+  --text-tag: #4f4266;
+  --bg-tag: #e9e0f8;
+  --border-color: #d9cdee;
+  --bg-navbar: rgba(245, 241, 252, 0.85);
+  --panel: linear-gradient(140deg, #7c48dd, #5a2bb3 60%, #411b8c);
+  --action: #c8f560;
+  --on-action: #14101f;
 }
 
 body {
-  --accent-color: rgb(70, 3, 125);
   background-color: var(--bg-primary);
   color: var(--text-primary);
   transition:
@@ -93,4 +107,28 @@ select {
 
 button {
   cursor: pointer;
+}
+
+/* Same typeface as the sign in the elevator. */
+.section-title {
+  margin: 0 0 3rem;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: clamp(2.1rem, 5vw, 3.75rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-align: left;
+  text-wrap: balance;
+  color: var(--text-primary);
+}
+
+.section-title em {
+  font-style: normal;
+  color: var(--accent-text);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
 }

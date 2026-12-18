@@ -1,155 +1,102 @@
-.skillsSection {
-  padding: 6rem 2rem;
-  background-color: var(--bg-secondary, #fafafa);
-  transition: background-color 0.3s ease;
+.skills {
+  padding: 4rem 1.5rem;
+  background: var(--bg-primary);
+  text-align: left;
 }
 
 .container {
-  max-width: 1000px;
+  max-width: 1160px;
   margin: 0 auto;
 }
 
-.sectionTitle {
-  font-size: 2.5rem;
-  text-align: center;
-  margin-bottom: 0.5rem;
-  color: var(--text-primary, #333);
-}
-
-.sectionSubtitle {
-  text-align: center;
-  color: var(--text-secondary, #666);
-  margin-bottom: 4rem;
-  font-size: 1.1rem;
-}
-
-.mainCard {
-  background: var(--bg-card, #ffffff);
-  border: 1px solid var(--border-color, #eee);
-  padding: 2.5rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
-  margin-bottom: 2rem;
-}
-
-.personalGrid {
+.grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-  gap: 2rem;
-}
-
-@media (max-width: 600px) {
-  .personalGrid {
-    grid-template-columns: 1fr;
-  }
-  .mainCard {
-    padding: 1.5rem;
-  }
-}
-
-.personalCard {
-  background: var(--bg-card, #ffffff);
-  border: 1px solid var(--border-color, #eee);
-  padding: 2rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
-}
-
-.groupTitle {
-  font-size: 1.4rem;
-  margin-bottom: 1.5rem;
-  color: var(--text-primary, #333);
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.skillsGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  grid-template-columns: 1.35fr 1fr;
   gap: 1.25rem;
 }
 
-.skillItem {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 1rem 0.5rem;
-
-  background: var(--bg-secondary, #fdfdfd);
-  border: 1px solid var(--border-color, #f5f5f5);
-  transition: all 0.3s ease;
+.panel {
+  padding: 2rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 1.25rem;
 }
 
-.skillItem:hover {
-  transform: translateY(-4px);
-  border-color: var(--accent-color);
-  box-shadow: 0 6px 16px rgba(0, 112, 243, 0.1);
+.toolkit {
+  grid-row: span 2;
+}
+
+.panelTitle {
+  margin-bottom: 1.5rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+  gap: 2rem 0.75rem;
+}
+
+.skillItem {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  font-size: 0.92rem;
+  text-align: center;
+  color: var(--text-secondary);
 }
 
 .iconWrapper {
-  font-size: 2.2rem;
-  color: #888;
-  margin-bottom: 0.5rem;
-  transition:
-    color 0.3s,
-    transform 0.3s;
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 1rem;
+  font-size: 2rem;
+  color: var(--accent-text);
+  background: var(--bg-tag);
+  transition: transform 0.25s ease;
 }
 
-.skillName {
-  font-size: 0.85rem;
-  font-weight: 500;
-  text-align: center;
-  color: var(--text-primary, #333);
+.skillItem:hover {
+  color: var(--text-primary);
 }
 
-.languagesList {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+.skillItem:hover .iconWrapper {
+  transform: translateY(-4px);
 }
 
-.langItem {
+.iconWrapper svg,
+.hobbyIcon svg {
+  transition: color 0.25s ease;
+}
+
+.languages li {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  padding: 0.75rem 1rem;
-  background: var(--bg-secondary, #f9f9f9);
-  border: 1px solid var(--border-color, #f5f5f5);
-
-  transition:
-    transform 0.2s ease,
-    border-color 0.2s ease,
-    background-color 0.2s ease;
+  gap: 1rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--border-color);
+  color: var(--text-primary);
 }
 
-.langItem:hover {
-  transform: translateX(5px);
-  border-color: var(--accent-color);
-  background: var(--bg-card, #ffffff);
+.languages li:first-child {
+  padding-top: 0;
+  border-top: 0;
 }
 
-.langName {
-  font-weight: 600;
-  color: var(--text-primary, #333);
+.languages li:last-child {
+  padding-bottom: 0;
 }
 
-.langLevel {
-  font-size: 0.9rem;
-  color: var(--accent-color);
-  background: rgba(0, 112, 243, 0.08);
-  padding: 0.2rem 0.6rem;
-  border-radius: 12px;
-  font-weight: 500;
-  transition:
-    background-color 0.2s,
-    color 0.2s;
+.level {
+  text-align: right;
+  color: var(--text-secondary);
 }
 
-.langItem:hover .langLevel {
-  background-color: var(--accent-color);
-  color: white;
-}
-
-.hobbiesGrid {
+.hobbies {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
@@ -158,43 +105,36 @@
 .hobbyItem {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  padding: 0.75rem;
-  background: var(--bg-secondary, #f9f9f9);
-  border: 1px solid var(--border-color, #f5f5f5);
-  font-weight: 500;
-  color: var(--text-primary, #333);
-  transition:
-    transform 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+  gap: 0.75rem;
+  color: var(--text-primary);
 }
 
 .hobbyIcon {
-  font-size: 1.4rem;
-  color: #777;
   display: flex;
-  align-items: center;
-  transition:
-    color 0.2s ease,
-    transform 0.2s ease;
+  font-size: 1.4rem;
+  color: var(--accent-text);
 }
 
-.hobbyItem:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent-color);
-  background: var(--bg-card, #ffffff);
-  box-shadow: 0 4px 12px rgba(0, 112, 243, 0.05);
+@media (max-width: 820px) {
+  .skills {
+    padding: 3rem 1rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    padding: 1.5rem;
+  }
+
+  .tools {
+    grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+    gap: 1.5rem 0.5rem;
+  }
 }
 
-.hobbyItem:hover .hobbyIcon {
-  color: var(--accent-color);
-  transform: scale(1.1);
-}
-
-.skillItem:hover .iconWrapper {
-  transform: scale(1.05);
-}
+/* Brand colors on hover */
 .skillItem:hover .iconHtml {
   color: #e34c26;
 }
@@ -214,10 +154,19 @@
   color: #61dafb;
 }
 .skillItem:hover .iconNext {
-  color: #000000;
+  color: var(--text-primary);
 }
 .skillItem:hover .iconNode {
   color: #339933;
+}
+.skillItem:hover .iconExpress {
+  color: var(--text-primary);
+}
+.skillItem:hover .iconPython {
+  color: #4b8bbe;
+}
+.skillItem:hover .iconSupabase {
+  color: #3ecf8e;
 }
 .skillItem:hover .iconPostgres {
   color: #336791;

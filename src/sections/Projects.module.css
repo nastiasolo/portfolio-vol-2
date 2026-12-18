@@ -1,58 +1,58 @@
-.projectsSection {
-  padding: 6rem 2rem;
-  background-color: var(--bg-primary, #ffffff);
-  transition: background-color 0.3s ease;
-  border-top: 1px solid var(--border-color, #eee);
+/* Slides over the end of the elevator film with rounded corners. */
+.projects {
+  position: relative;
+  z-index: 2;
+  margin-top: -2.5rem;
+  padding: 6rem 1.5rem 4rem;
+  border-top: 1px solid var(--border-color);
+  border-radius: 2.5rem 2.5rem 0 0;
+  background: var(--bg-primary);
 }
 
 .container {
-  max-width: 1100px;
+  max-width: 1160px;
   margin: 0 auto;
 }
 
-.sectionTitle {
-  font-size: 2.5rem;
-  text-align: center;
-  margin-bottom: 0.5rem;
-  color: var(--text-primary, #333);
-}
-
-.sectionSubtitle {
-  text-align: center;
-  color: var(--text-secondary, #666);
-  margin-bottom: 2rem;
-  font-size: 1.1rem;
-}
-
-.projectsGrid {
+.grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
-  gap: 2.5rem;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1.25rem;
 }
 
-.featuredWrapper {
-  width: 100%;
-  max-width: 1100px;
-  margin: 0 auto 4rem auto;
-  position: relative;
+.grid > * {
+  grid-column: span 2;
 }
 
-.featuredBadge {
-  display: inline-block;
-  background-color: var(--accent-color, #9d4dde);
-  color: white;
-  padding: 0.4rem 1rem;
-  border-radius: 20px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 1rem;
-  box-shadow: 0 4px 12px rgba(157, 77, 222, 0.3);
+.grid > :nth-child(-n + 2) {
+  --image-ratio: 2;
+
+  grid-column: span 3;
 }
 
-@media (max-width: 500px) {
-  .projectsGrid {
-    grid-template-columns: 1fr;
+@media (max-width: 900px) {
+  .grid > *,
+  .grid > :nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+
+  .grid > * {
+    --image-ratio: 1.6;
+  }
+
+  .grid > :last-child {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 620px) {
+  .projects {
+    padding: 4rem 1rem 3rem;
+  }
+
+  .grid > *,
+  .grid > :nth-child(-n + 2),
+  .grid > :last-child {
+    grid-column: 1 / -1;
   }
 }

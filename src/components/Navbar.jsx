@@ -3,6 +3,7 @@ import styles from "./Navbar.module.css";
 import { BiTerminal } from "react-icons/bi";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
 import ThemeToggle from "./ThemeToggle";
+import SoundToggle from "./SoundToggle";
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -43,11 +44,11 @@ export default function Navbar() {
           <a href="#hero" className={styles.link} onClick={closeMenu}>
             Up
           </a>
-          <a href="#skills" className={styles.link} onClick={closeMenu}>
-            Skills
-          </a>
           <a href="#projects" className={styles.link} onClick={closeMenu}>
             Projects
+          </a>
+          <a href="#skills" className={styles.link} onClick={closeMenu}>
+            Skills
           </a>
           <a href="#contact" className={styles.link} onClick={closeMenu}>
             Contact
@@ -55,6 +56,8 @@ export default function Navbar() {
 
           <ThemeToggle />
         </div>
+
+        <SoundToggle />
       </div>
     </nav>
   );
