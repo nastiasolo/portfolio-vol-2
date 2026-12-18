@@ -53,15 +53,17 @@
     color 0.2s ease;
 }
 
-.footer .primary,
-.secondary:hover {
-  color: #2d1463;
-  background: #fff;
+.footer .primary {
+  border-color: var(--action);
+  color: var(--on-action);
+  background: var(--action);
 }
 
-.footer .primary:hover {
-  color: #fff;
-  background: transparent;
+.footer .primary:hover,
+.secondary:hover {
+  border-color: #fff;
+  color: #2d1463;
+  background: #fff;
 }
 
 .social {

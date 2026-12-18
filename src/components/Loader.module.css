@@ -39,7 +39,10 @@
   white-space: pre-wrap;
 }
 
-.prompt,
+.prompt {
+  color: #bfa3ff;
+}
+
 .mark {
   color: #c8f560;
 }
@@ -61,7 +64,7 @@
 
 .progress {
   margin-top: 0.9rem !important;
-  color: #b5aac8;
+  color: #bfa3ff;
 }
 
 .empty {

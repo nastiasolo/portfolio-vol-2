@@ -31,6 +31,7 @@ export default function ProjectCard({ project }) {
               href={liveLink}
               target="_blank"
               rel="noopener noreferrer"
+              className={styles.primary}
               aria-label={`${title}: live demo`}
             >
               Live demo <FiArrowUpRight aria-hidden="true" />

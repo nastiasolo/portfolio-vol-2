@@ -2,7 +2,10 @@
   width: 100%;
 }
 
-/* --accent-color fills shapes (white text on top); --accent-text is for text,
+/* Two accents with fixed jobs, the same in every part of the site:
+   violet is the brand (headings, borders, icons, panels), lime is the action
+   (the main button and the tech stack).
+   --accent-color fills shapes (white text on top); --accent-text is for text,
    icons and borders on the page background. */
 :root,
 body.dark {
@@ -19,6 +22,8 @@ body.dark {
   --border-color: #35264e;
   --bg-navbar: rgba(15, 9, 25, 0.82);
   --panel: linear-gradient(140deg, #6a38cc, #45208f 60%, #2d1463);
+  --action: #c8f560;
+  --on-action: #14101f;
 }
 
 body.light {
@@ -35,6 +40,8 @@ body.light {
   --border-color: #d9cdee;
   --bg-navbar: rgba(245, 241, 252, 0.85);
   --panel: linear-gradient(140deg, #7c48dd, #5a2bb3 60%, #411b8c);
+  --action: #c8f560;
+  --on-action: #14101f;
 }
 
 body {
