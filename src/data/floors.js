@@ -1,13 +1,22 @@
 import overview from "../assets/images/split-it/overview.webp";
+import overviewDesktop from "../assets/images/split-it/overview-desktop.webp";
 import addExpense from "../assets/images/split-it/add-expense.webp";
+import addExpenseDesktop from "../assets/images/split-it/add-expense-desktop.webp";
 import history from "../assets/images/split-it/history.webp";
+import historyDesktop from "../assets/images/split-it/history-desktop.webp";
 
 import dashboard from "../assets/images/support/dashboard.webp";
+import dashboardDesktop from "../assets/images/support/dashboard-desktop.webp";
 import anonymized from "../assets/images/support/anonymized.webp";
+import anonymizedDesktop from "../assets/images/support/anonymized-desktop.webp";
 import review from "../assets/images/support/review.webp";
+import reviewDesktop from "../assets/images/support/review-desktop.webp";
 import library from "../assets/images/readiculous/library.webp";
+import libraryDesktop from "../assets/images/readiculous/library-desktop.webp";
 import progress from "../assets/images/readiculous/progress.webp";
+import progressDesktop from "../assets/images/readiculous/progress-desktop.webp";
 import challenges from "../assets/images/readiculous/challenges.webp";
+import challengesDesktop from "../assets/images/readiculous/challenges-desktop.webp";
 import ranking from "../assets/images/leaderboard/leaderboard.webp";
 import mySales from "../assets/images/leaderboard/dashboard.webp";
 import display from "../assets/images/leaderboard/display.webp";
@@ -15,6 +24,8 @@ import agarthaHero from "../assets/images/agartha/hero.webp";
 import agarthaDescent from "../assets/images/agartha/descent.webp";
 import agarthaJourney from "../assets/images/agartha/journey.webp";
 
+// Phones show `mobileImage`, a landscape screenshot, when there is one; `focus`
+// is its vertical position if a short screen crops it.
 // To add a floor: put its frames in public/frames/<clip> and add it here.
 // Optional: `wide` for landscape screenshots, `hallFrames` for the part of the
 // clip behind the card, `doorsOpen` / `doorsClose` for timing in screens.
@@ -28,6 +39,7 @@ const SPLIT_IT = {
   slides: [
     {
       image: overview,
+      mobileImage: overviewDesktop,
       alt: "Trip overview with the total cost and your balance",
       heading: "Split trips, not friendships.",
       text: "An installable web app for sharing travel costs. Add expenses, see who owes whom, and watch friends' changes appear live.",
@@ -35,6 +47,7 @@ const SPLIT_IT = {
     },
     {
       image: addExpense,
+      mobileImage: addExpenseDesktop,
       alt: "Adding an expense in Thai baht with an automatic exchange rate",
       heading: "Pay in baht. Settle in kroner.",
       text: "The exchange rate for the day of the expense fills in by itself. Amounts are stored as integers, never floats, so every split adds up to the last cent.",
@@ -42,7 +55,8 @@ const SPLIT_IT = {
     },
     {
       image: history,
-      focus: "88%",
+      mobileImage: historyDesktop,
+      focus: "100%",
       alt: "Expense details with the split and the change history",
       heading: "Nobody can quietly edit the bill.",
       text: "Every change is recorded: who, what and when. The database recalculates each share itself and only shows a trip to the people in it.",
@@ -60,6 +74,7 @@ const SUPPORT_INTELLIGENCE = {
   slides: [
     {
       image: dashboard,
+      mobileImage: dashboardDesktop,
       alt: "Dashboard with the AI resolution rate and the most common issues",
       heading: "Why did the AI agent fail?",
       text: "A prototype for teams that run AI customer support. It reads call transcripts and shows what went wrong, why, and what to fix.",
@@ -67,6 +82,7 @@ const SUPPORT_INTELLIGENCE = {
     },
     {
       image: anonymized,
+      mobileImage: anonymizedDesktop,
       alt: "The same transcript with personal data replaced by labels",
       heading: "The story stays. The person doesn't.",
       text: "Real calls contain names, phone numbers and bank details. They are found locally and become labels like <PERSON>, before any AI sees the text.",
@@ -74,6 +90,8 @@ const SUPPORT_INTELLIGENCE = {
     },
     {
       image: review,
+      mobileImage: reviewDesktop,
+      focus: "100%",
       alt: "Privacy review with a confirmation step and a list of hidden items",
       heading: "Two checks before anything leaves.",
       text: "A person confirms the text, then the server scans it again. If it still finds personal data, the request to OpenAI is never made.",
@@ -92,6 +110,7 @@ const READICULOUS = {
   slides: [
     {
       image: library,
+      mobileImage: libraryDesktop,
       alt: "Book catalog with search and book cards",
       heading: "Your unread books are judging you.",
       text: "A reading tracker that guilt-trips you into finishing your list. Search real books through the Open Library API and add them in one tap.",
@@ -99,6 +118,7 @@ const READICULOUS = {
     },
     {
       image: progress,
+      mobileImage: progressDesktop,
       alt: "Reading progress with statistics and books in progress",
       heading: "Three developers, one library.",
       text: "Our final HackYourFuture project. I built the book catalog, the progress page, the mobile navigation and the shared state that connects them.",
@@ -106,6 +126,8 @@ const READICULOUS = {
     },
     {
       image: challenges,
+      mobileImage: challengesDesktop,
+      focus: "45%",
       alt: "Challenges page with earned and locked badges",
       heading: "Guilt works better with badges.",
       text: "Daily streaks, yearly goals and a trophy cabinet that turns from gray to color as you read. On a phone it feels like an app.",

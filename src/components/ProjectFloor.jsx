@@ -9,16 +9,25 @@ export default function ProjectFloor({ project, onSelectSlide, ref }) {
     <article ref={ref} className={`${styles.floor} ${wide ? styles.wide : ""}`}>
       <div className={styles.images}>
         {slides.map((slide, index) => (
-          <img
-            key={slide.heading}
-            className={styles.image}
-            src={slide.image}
-            alt={slide.alt}
-            width={wide ? 1100 : 468}
-            height={wide ? 688 : 1013}
-            style={{ "--focus": slide.focus }}
-            data-slide={index}
-          />
+          <picture key={slide.heading}>
+            {slide.mobileImage && (
+              <source
+                media="(max-width: 700px)"
+                srcSet={slide.mobileImage}
+                width="1100"
+                height="688"
+              />
+            )}
+            <img
+              className={styles.image}
+              src={slide.image}
+              alt={slide.alt}
+              width={wide ? 1100 : 468}
+              height={wide ? 688 : 1013}
+              style={{ "--focus": slide.focus }}
+              data-slide={index}
+            />
+          </picture>
         ))}
       </div>
 
